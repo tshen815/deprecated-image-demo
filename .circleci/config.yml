@@ -5,9 +5,7 @@ workflows:
       - say-hello
 jobs:
   say-hello:
-    machine:
-      image: ubuntu-2204:2025.09.1 2024.11.1 2024.05.1 2023.04.2 2022.10.2
-    resource_class: medium
+    docker:
+      - image: circleci/node:16
     steps:
-      - checkout
-      - run: echo "testing tag 2025.09.1 2024.11.1 2024.05.1 2023.04.2 2022.10.2"
+      - run: echo "testing deprecated convenience image"

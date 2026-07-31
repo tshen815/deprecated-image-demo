@@ -1,0 +1,13 @@
+version: 2.1
+workflows:
+  say-hello-workflow:
+    jobs:
+      - say-hello
+jobs:
+  say-hello:
+    machine:
+      image: ubuntu-2204:2026.05.1
+    resource_class: medium
+    steps:
+      - checkout
+      - run: echo "hello - testing deprecated image warning banner"
